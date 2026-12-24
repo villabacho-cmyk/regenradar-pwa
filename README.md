@@ -10,7 +10,7 @@ Statische Seite (`index.html` / `app.js` / `style.css`) mit Leaflet-Karte auf OS
 
 ### 1. Regenradar (DWD)
 - **Quelle:** DWD-WMS-Layer `Radar_rv_product_1x1km_ger` ("Deutsches Radarkomposit Analyse und Vorhersage").
-- **Skript:** [scripts/fetch_radar.py](scripts/fetch_radar.py) — holt 12 Vergangenheits-Frames (60 Min, 5-Min-Takt) + 24 Vorhersage-Frames (120 Min, reine Radarecho-Extrapolation, kein Modell-Nowcasting).
+- **Skript:** [scripts/fetch_radar.py](scripts/fetch_radar.py) — holt 12 Vergangenheits-Frames (60 Min, 5-Min-Takt) + 24 Vorhersage-Frames (120 Min, reine Radarecho-Extrapolation, kein Modell-Nowcasting). Lädt 6 Bilder parallel, weil der DWD-Server zeitweise 10-30s pro Bild braucht; der Workflow bricht laufende Jobs deshalb auch nicht ab (`cancel-in-progress: false`).
 - **Ausgabe:** `data/radar/frame-*.png` + `data/radar/manifest.json` (enthält `nowIndex`, `isForecast` pro Frame).
 - **Bekannte Einschränkung:** Das DWD-Netz hat zeitlich schwankende, nicht-permanente Abdeckungslücken an den Nahtstellen zwischen Radarstationen (z.B. gelegentlich bei Berlin/Eberswalde) — siehe RainViewer-Toggle als Ausweichmöglichkeit.
 

@@ -10,7 +10,9 @@ permissions:
 
 concurrency:
   group: update-radar
-  cancel-in-progress: true
+  # Nicht abbrechen: ist DWD langsam, wuerde sonst jeder neue Trigger den
+  # laufenden Job kurz vor dem Ziel killen und nie etwas committet.
+  cancel-in-progress: false
 
 jobs:
   update:

@@ -20,6 +20,7 @@ import os
 import sys
 import urllib.request
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 DWD_WMS_URL = "https://maps.dwd.de/geoserver/dwd/wms"
@@ -40,6 +41,10 @@ PAST_FRAME_COUNT = 12  # 12 * 5 min = 60 Minuten Vergangenheit
 FORECAST_FRAME_COUNT = 24  # 24 * 5 min = 120 Minuten Vorhersage
 FRAME_STEP_MIN = 5
 LAG_BUFFER_MIN = 10  # DWD braucht ein paar Minuten bis das neueste Bild verfuegbar ist
+# Der DWD-Server braucht zeitweise 10-30s pro Bild; nacheinander dauert ein Lauf
+# dann laenger als der 10-Minuten-Takt.
+PARALLEL_DOWNLOADS = 6
+REQUEST_TIMEOUT_S = 60
 
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "radar")
 
@@ -85,7 +90,7 @@ def build_wms_url(time_iso):
 def fetch_frame(time_iso, dest_path):
     url = build_wms_url(time_iso)
     req = urllib.request.Request(url, headers={"User-Agent": "regenradar-pwa/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as res:
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_S) as res:
         if res.status != 200:
             raise RuntimeError(f"HTTP {res.status} fuer {time_iso}")
         data = res.read()
@@ -98,21 +103,28 @@ def main():
     frames = build_frame_times()
     total = len(frames)
 
-    manifest_frames = []
-    now_index = None
-    failures = 0
-    for i, (dt, is_forecast) in enumerate(frames):
+    def load(item):
+        i, (dt, is_forecast) = item
         time_iso = dt.strftime("%Y-%m-%dT%H:%M:%S.000Z")
         filename = f"frame-{i:02d}.png"
-        dest_path = os.path.join(OUT_DIR, filename)
         try:
-            fetch_frame(time_iso, dest_path)
-            manifest_frames.append({"file": filename, "time": time_iso, "isForecast": is_forecast})
-            if not is_forecast:
-                now_index = len(manifest_frames) - 1
+            fetch_frame(time_iso, os.path.join(OUT_DIR, filename))
         except Exception as e:
             print(f"Warnung: Frame {time_iso} fehlgeschlagen: {e}", file=sys.stderr)
-            failures += 1
+            return None
+        return {"file": filename, "time": time_iso, "isForecast": is_forecast}
+
+    # map() liefert die Ergebnisse in Eingabe-Reihenfolge, das Manifest bleibt
+    # also chronologisch, egal welcher Download zuerst fertig ist.
+    with ThreadPoolExecutor(max_workers=PARALLEL_DOWNLOADS) as pool:
+        results = list(pool.map(load, enumerate(frames)))
+
+    manifest_frames = [r for r in results if r is not None]
+    failures = total - len(manifest_frames)
+    now_index = None
+    for idx, frame in enumerate(manifest_frames):
+        if not frame["isForecast"]:
+            now_index = idx
 
     if not manifest_frames:
         print("Fehler: kein einziger Frame konnte geladen werden.", file=sys.stderr)
