@@ -58,7 +58,9 @@ jobs:
           # den ganzen Lauf scheitern zu lassen.
           if ! git push --force-with-lease; then
             git fetch origin main
-            git reset --soft origin/main
+            # --mixed, nicht --soft: sonst bleibt der alte Checkout im Index und
+            # der Commit macht zwischenzeitlich gepushte Code-Aenderungen rueckgaengig.
+            git reset --mixed origin/main
             git add data/temperature
             git commit -m "Temperaturdaten aktualisiert"
             git push --force-with-lease
