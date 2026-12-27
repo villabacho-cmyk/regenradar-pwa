@@ -1,86 +1,66 @@
 {
-  "generatedAt": "2026-12-27T09:33:23.000Z",
+  "generatedAt": "2026-12-27T11:13:53.000Z",
   "bbox": {
     "south": 45.68555450940017,
     "west": 1.4656230213298098,
     "north": 56.21059036783446,
     "east": 18.713792803508305
   },
-  "nowIndex": 14,
+  "nowIndex": 10,
   "frames": [
     {
-      "file": "frame-12.png",
-      "time": "2026-12-27T09:25:00.000Z",
-      "isForecast": true
-    },
-    {
-      "file": "frame-13.png",
-      "time": "2026-12-27T09:30:00.000Z",
-      "isForecast": true
-    },
-    {
-      "file": "frame-15.png",
-      "time": "2026-12-27T09:40:00.000Z",
-      "isForecast": true
-    },
-    {
-      "file": "frame-17.png",
-      "time": "2026-12-27T09:50:00.000Z",
-      "isForecast": true
-    },
-    {
-      "file": "frame-18.png",
-      "time": "2026-12-27T09:55:00.000Z",
-      "isForecast": true
-    },
-    {
       "file": "frame-19.png",
-      "time": "2026-12-27T10:00:00.000Z",
-      "isForecast": true
-    },
-    {
-      "file": "frame-21.png",
-      "time": "2026-12-27T10:10:00.000Z",
+      "time": "2026-12-27T11:40:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-23.png",
-      "time": "2026-12-27T10:20:00.000Z",
+      "time": "2026-12-27T12:00:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-24.png",
-      "time": "2026-12-27T10:25:00.000Z",
+      "time": "2026-12-27T12:05:00.000Z",
+      "isForecast": true
+    },
+    {
+      "file": "frame-25.png",
+      "time": "2026-12-27T12:10:00.000Z",
+      "isForecast": true
+    },
+    {
+      "file": "frame-26.png",
+      "time": "2026-12-27T12:15:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-27.png",
-      "time": "2026-12-27T10:40:00.000Z",
+      "time": "2026-12-27T12:20:00.000Z",
       "isForecast": true
     },
     {
-      "file": "frame-31.png",
-      "time": "2026-12-27T11:00:00.000Z",
+      "file": "frame-29.png",
+      "time": "2026-12-27T12:30:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-32.png",
-      "time": "2026-12-27T11:05:00.000Z",
+      "time": "2026-12-27T12:45:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-33.png",
-      "time": "2026-12-27T11:10:00.000Z",
+      "time": "2026-12-27T12:50:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-34.png",
-      "time": "2026-12-27T11:15:00.000Z",
+      "time": "2026-12-27T12:55:00.000Z",
       "isForecast": true
     },
     {
       "file": "frame-35.png",
-      "time": "2026-12-27T11:20:00.000Z",
+      "time": "2026-12-27T13:00:00.000Z",
       "isForecast": true
     }
   ]
